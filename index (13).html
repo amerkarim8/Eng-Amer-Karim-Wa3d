@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eng Amer Karim · AK125 — وعد | عدّاد على سطح بيت</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+  :root{--bg:#0a0d16;--panel:#121728;--line:#27314a;--gold:#f0c268;--ink:#eef2fb;--dim:#9aa8c4}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a0d16;color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:#0d1220f2;position:sticky;top:0;z-index:9;flex-wrap:wrap}
+  header h1{margin:0;font-size:18px}
+  header .sub{font-size:12px;color:var(--dim)}
+  nav a{color:var(--gold);text-decoration:none;margin-inline-start:14px;font-size:14px;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav a:hover,nav a:focus{border-color:var(--gold)}
+  main{max-width:1100px;margin:0 auto;padding:14px}
+  section{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  section h2{margin:0 0 12px;font-size:16px;color:var(--gold)}
+  #stage{padding:0;overflow:hidden;background:#070a12}
+  canvas{display:block;width:100%;height:auto;touch-action:none;cursor:pointer}
+  .hud{display:flex;gap:10px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:#0d1220}
+  .chip{font-size:13px;padding:6px 10px;border:1px solid #2b3a56;border-radius:999px;background:#141a2c}
+  .chip b{color:var(--gold)}
+  .row{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:#0d1220;flex-wrap:wrap;align-items:center}
+  input[type=text],input[type=datetime-local]{padding:10px 12px;border-radius:10px;border:1px solid #2b3a56;background:#141a2c;color:var(--ink);font:15px inherit}
+  input[type=text]{flex:1;min-width:200px}
+  button{font:inherit;padding:9px 16px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+  button:hover{background:#1b2236}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;font-variant-numeric:tabular-nums}
+  th{color:var(--dim);font-weight:600}
+  #logList{list-style:none;margin:0;padding:0;font-size:14px}
+  #logList li{padding:8px 0;border-bottom:1px dashed var(--line);color:#dbe3f5}
+  .big{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .box{min-width:92px;padding:12px;border:1px solid #2b3a56;border-radius:12px;background:#141a2c;text-align:center}
+  .box .n{font-size:26px;color:var(--gold);font-variant-numeric:tabular-nums}
+  .box .l{font-size:12px;color:var(--dim)}
+  .hint{font-size:13px;color:var(--dim);margin:8px 0 0;line-height:1.7}
+  footer{text-align:center;color:#5f6d88;font-size:12px;padding:18px}
+  @media(max-width:640px){header h1{font-size:16px}nav a{margin-inline-start:8px;font-size:13px}section{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Eng Amer Karim · AK125</h1>
+    <div class="sub">وعد — عدّاد على سطح بيت</div>
+  </div>
+  <nav>
+    <a href="#stage">السطح</a>
+    <a href="#count-sec">العدّاد</a>
+    <a href="#table-sec">التفصيل</a>
+    <a href="#log-sec">السجل</a>
+    <a href="#about-sec">عن الموقع</a>
+  </nav>
+</header>
+<main>
+  <section id="stage">
+    <canvas id="scene" width="1040" height="600"></canvas>
+    <div class="hud">
+      <span class="chip">باقي: <b id="hudLeft">—</b></span>
+      <span class="chip">فوانيس مولّعة: <b id="hudLan">0</b></span>
+      <span class="chip">الحالة: <b id="hudState">مستني وعد</b></span>
+    </div>
+    <div class="row">
+      <input id="promise" type="text" placeholder="اكتب الوعد… (مثال: نشوف البحر مع بعض)">
+      <input id="when" type="datetime-local" aria-label="ميعاد الوعد">
+      <button id="btnSet">ثبّت الوعد</button>
+      <button id="btnNow">اقرب ميعاد للتجربة</button>
+    </div>
+  </section>
+
+  <section id="count-sec">
+    <h2>العدّاد</h2>
+    <div class="big">
+      <div class="box"><div class="n" id="dD">0</div><div class="l">يوم</div></div>
+      <div class="box"><div class="n" id="dH">0</div><div class="l">ساعة</div></div>
+      <div class="box"><div class="n" id="dM">0</div><div class="l">دقيقة</div></div>
+      <div class="box"><div class="n" id="dS">0</div><div class="l">ثانية</div></div>
+    </div>
+    <p class="hint" id="promiseOut">لسه مفيش وعد متثبّت — اكتب وعدك واختار الميعاد.</p>
+  </section>
+
+  <section id="table-sec">
+    <h2>التفصيل</h2>
+    <table id="infoTable">
+      <thead><tr><th>الحاجة</th><th>القيمة</th></tr></thead>
+      <tbody>
+        <tr><td>الوعد</td><td id="tPromise">—</td></tr>
+        <tr><td>الميعاد</td><td id="tWhen">—</td></tr>
+        <tr><td>إجمالي الثواني الباقية</td><td id="tSecs">—</td></tr>
+        <tr><td>الفوانيس المولّعة</td><td id="tLan">0</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="log-sec">
+    <h2>السجل</h2>
+    <ul id="logList"><li>لسه مفيش حاجة — ثبّت وعد.</li></ul>
+  </section>
+
+  <section id="about-sec">
+    <h2>عن الموقع</h2>
+    <p>سطح بيت بالليل: حبل غسيل، فوانيس معلّقة، خزان ميه، وسما فيها نجوم. بتكتب وعدك وتختار ميعاده، والموقع بيعدّ الثواني الحقيقية من ساعة جهازك لحد الميعاد. تقدر تسحب الفوانيس على الحبل فتنوّر واحدة واحدة، وكل ما الوقت يقرّب الفوانيس بتنوّر أكتر.</p>
+    <p class="hint">عمل: Eng Amer Karim</p>
+  </section>
+</main>
+<footer>Eng Amer Karim · AK125 — وعد</footer>
+<script>
+(function(){
+  "use strict";
+  var cv=document.getElementById("scene"), ctx=cv.getContext("2d");
+  var W=cv.width, H=cv.height;
+  var S={target:0, promise:"", lit:0, logRows:0, started:false, leftSecs:0};
+  var lanterns=[], stars=[], t0=performance.now(), ac=null;
+  for(var i=0;i<9;i++){
+    lanterns.push({x:W*0.10+i*(W*0.80/8), y:H*0.26+Math.sin(i*1.1)*10, lit:false, ph:Math.random()*6});
+  }
+  for(var j=0;j<70;j++){ stars.push({x:Math.random()*W, y:Math.random()*H*0.45, r:Math.random()*1.6+0.4, ph:Math.random()*6}); }
+  function audio(){ if(!ac){ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ac=null; } } return ac; }
+  function chime(){
+    var a=audio(); if(!a) return;
+    var o=a.createOscillator(), g=a.createGain();
+    o.type="sine"; o.frequency.value=660+Math.random()*260;
+    g.gain.value=0.05; o.connect(g); g.connect(a.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+0.5);
+    o.stop(a.currentTime+0.51);
+  }
+  function drawSky(){
+    var g=ctx.createLinearGradient(0,0,0,H*0.62);
+    g.addColorStop(0,"#0b1226"); g.addColorStop(0.6,"#182545"); g.addColorStop(1,"#2b3358");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H*0.62);
+    var t=performance.now()/1000;
+    for(var i=0;i<stars.length;i++){
+      var s=stars[i], tw=0.5+0.5*Math.sin(t*1.4+s.ph);
+      ctx.fillStyle="rgba(255,255,235,"+(0.25+tw*0.55)+")";
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,7); ctx.fill();
+    }
+    ctx.fillStyle="rgba(250,246,220,.9)"; ctx.beginPath(); ctx.arc(W*0.82,H*0.14,30,0,7); ctx.fill();
+    ctx.fillStyle="rgba(24,37,69,.9)"; ctx.beginPath(); ctx.arc(W*0.805,H*0.125,26,0,7); ctx.fill();
+  }
+  function drawCity(){
+    ctx.fillStyle="#0d1526"; ctx.fillRect(0,H*0.56,W,H*0.16);
+    for(var i=0;i<22;i++){
+      var bw=W/22, bh=18+((i*37)%46);
+      ctx.fillStyle=i%3===0?"#101a2e":"#0c1424";
+      ctx.fillRect(i*bw,H*0.56-bh,bw-4,bh+20);
+      ctx.fillStyle="rgba(255,214,140,.35)";
+      for(var w=0;w<2;w++){ ctx.fillRect(i*bw+6,H*0.56-bh+6+w*10,5,5); }
+    }
+  }
+  function drawRoof(){
+    var g=ctx.createLinearGradient(0,H*0.62,0,H);
+    g.addColorStop(0,"#3a3a46"); g.addColorStop(1,"#1d1e26");
+    ctx.fillStyle=g; ctx.fillRect(0,H*0.62,W,H*0.38);
+    ctx.fillStyle="#4a4a58"; ctx.fillRect(0,H*0.62,W,10);
+    // parapet edge
+    ctx.fillStyle="#2a2b34"; ctx.fillRect(0,H*0.60,W,10);
+    // water tank
+    ctx.fillStyle="#5a5f6e"; ctx.fillRect(W*0.06,H*0.44,W*0.10,H*0.18);
+    ctx.fillStyle="#474c59"; ctx.beginPath(); ctx.ellipse(W*0.11,H*0.44,W*0.05,10,0,0,7); ctx.fill();
+    ctx.fillStyle="#3a3f4b"; ctx.fillRect(W*0.075,H*0.60,W*0.015,26); ctx.fillRect(W*0.125,H*0.60,W*0.015,26);
+    // laundry line
+    ctx.strokeStyle="rgba(210,215,230,.6)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(W*0.08,H*0.26); ctx.quadraticCurveTo(W*0.5,H*0.33,W*0.92,H*0.26); ctx.stroke();
+    ctx.fillStyle="#3b4a6b"; ctx.fillRect(W*0.16,H*0.28,44,54);
+    ctx.fillStyle="#6b4a5a"; ctx.fillRect(W*0.33,H*0.30,36,48);
+    ctx.fillStyle="#42536b"; ctx.fillRect(W*0.66,H*0.30,40,50);
+    ctx.fillStyle="#4f5f45"; ctx.fillRect(W*0.79,H*0.28,34,46);
+  }
+  function drawLanterns(){
+    var near=S.target?Math.max(0,Math.min(1,1-(S.leftSecs/(7*24*3600)))):0.2;
+    for(var i=0;i<lanterns.length;i++){
+      var L=lanterns[i];
+      var ly=L.y+Math.sin(performance.now()/1400+L.ph)*3;
+      ctx.strokeStyle="rgba(210,215,230,.5)"; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(L.x,H*0.26+Math.sin(i*1.1)*10); ctx.lineTo(L.x,ly); ctx.stroke();
+      var on=L.lit;
+      if(on){
+        var gg=ctx.createRadialGradient(L.x,ly+14,2,L.x,ly+14,44);
+        gg.addColorStop(0,"rgba(255,196,110,.55)"); gg.addColorStop(1,"rgba(255,196,110,0)");
+        ctx.fillStyle=gg; ctx.beginPath(); ctx.arc(L.x,ly+14,44,0,7); ctx.fill();
+      }
+      ctx.fillStyle=on?"#f6c66a":"#3d4258";
+      ctx.beginPath(); ctx.ellipse(L.x,ly+14,11,14,0,0,7); ctx.fill();
+      ctx.strokeStyle=on?"rgba(120,70,20,.6)":"rgba(90,100,130,.6)"; ctx.lineWidth=2; ctx.stroke();
+      ctx.fillStyle=on?"rgba(255,250,220,.9)":"rgba(150,160,190,.35)";
+      ctx.beginPath(); ctx.ellipse(L.x,ly+14,4,6,0,0,7); ctx.fill();
+    }
+    // closeness glow bar on parapet
+    ctx.fillStyle="rgba(240,194,104,"+(0.15+near*0.5)+")";
+    ctx.fillRect(0,H*0.60,W,4);
+  }
+  function drawScene(){
+    try{
+      ctx.clearRect(0,0,W,H);
+      drawSky(); drawCity(); drawRoof(); drawLanterns();
+      ctx.direction="ltr";
+      ctx.fillStyle="rgba(240,194,104,.9)"; ctx.font="16px monospace"; ctx.textAlign="left";
+      ctx.fillText(S.target?fmt(S.leftSecs):"--:--:--:--", W*0.06, H*0.72);
+      ctx.fillStyle="rgba(200,210,235,.55)"; ctx.font="13px monospace";
+      ctx.fillText("days : hours : minutes : seconds", W*0.06, H*0.75);
+    }catch(e){ if(window.console) console.error(e); }
+  }
+  function fmt(s){
+    if(s<0) s=0;
+    var d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sec=Math.floor(s%60);
+    return pad(d)+":"+pad(h)+":"+pad(m)+":"+pad(sec);
+  }
+  function pad(n){ return (n<10?"0":"")+n; }
+  function logRow(txt){
+    var ul=document.getElementById("logList");
+    if(S.logRows===0) ul.innerHTML="";
+    var li=document.createElement("li"); li.textContent=txt;
+    ul.insertBefore(li,ul.firstChild); S.logRows++;
+  }
+  function tick(){
+    if(S.target){
+      S.leftSecs=Math.max(0,Math.round((S.target-Date.now())/1000));
+      var d=Math.floor(S.leftSecs/86400), h=Math.floor(S.leftSecs%86400/3600), m=Math.floor(S.leftSecs%3600/60), sec=S.leftSecs%60;
+      document.getElementById("dD").textContent=d;
+      document.getElementById("dH").textContent=h;
+      document.getElementById("dM").textContent=m;
+      document.getElementById("dS").textContent=sec;
+      document.getElementById("hudLeft").textContent=fmt(S.leftSecs);
+      document.getElementById("tSecs").textContent=S.leftSecs;
+      document.getElementById("hudState").textContent=S.leftSecs>0?"مستني":"وصل الميعاد";
+    }
+    document.getElementById("hudLan").textContent=S.lit;
+    document.getElementById("tLan").textContent=S.lit;
+  }
+  function pointer(e){
+    var r=cv.getBoundingClientRect();
+    var cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    var cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return {x:cx*(W/r.width), y:cy*(H/r.height)};
+  }
+  function lightAt(p){
+    var best=-1, bd=1e9;
+    for(var i=0;i<lanterns.length;i++){
+      var L=lanterns[i], d=Math.hypot(L.x-p.x,(L.y+14)-p.y);
+      if(d<bd){ bd=d; best=i; }
+    }
+    if(best>=0 && bd<60 && !lanterns[best].lit){
+      lanterns[best].lit=true; S.lit++;
+      chime();
+      logRow("ولّعت فانوس — "+S.lit+" من "+lanterns.length);
+      tick();
+    }
+  }
+  cv.addEventListener("mousedown",function(e){ lightAt(pointer(e)); });
+  cv.addEventListener("touchstart",function(e){ lightAt(pointer(e)); if(e.cancelable) e.preventDefault(); },{passive:false});
+  document.getElementById("btnSet").addEventListener("click",function(){
+    var v=document.getElementById("when").value;
+    var p=document.getElementById("promise").value.trim();
+    if(!v){ logRow("اختار ميعاد الأول."); return; }
+    var ts=new Date(v).getTime();
+    if(isNaN(ts)){ logRow("الميعاد مش مفهوم."); return; }
+    S.target=ts; S.promise=p||"وعد من غير كلام";
+    document.getElementById("promiseOut").textContent=S.promise+" — "+new Date(ts).toLocaleString("ar-EG");
+    document.getElementById("tPromise").textContent=S.promise;
+    document.getElementById("tWhen").textContent=new Date(ts).toLocaleString("ar-EG");
+    S.started=true;
+    logRow("ثبّت الوعد: "+S.promise+" — باقي "+fmt(Math.max(0,Math.round((ts-Date.now())/1000))));
+    chime(); tick();
+  });
+  document.getElementById("btnNow").addEventListener("click",function(){
+    var d=new Date(Date.now()+90000);
+    var pad2=function(n){ return (n<10?"0":"")+n; };
+    var local=d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+"T"+pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds());
+    document.getElementById("when").value=local;
+    logRow("حطيت ميعاد تجربة بعد دقيقة ونص");
+  });
+  window.addEventListener("error",function(e){ if(window.console) console.error("err",e.message); });
+  window.__wa3d={state:function(){
+    return {target:S.target,promise:S.promise,leftSecs:S.leftSecs,lit:S.lit,lanterns:lanterns.length,
+            logRows:S.logRows,now:Date.now()};
+  }};
+  function loop(){ drawScene(); requestAnimationFrame(loop); }
+  setInterval(tick,250); tick(); loop();
+})();
+</script>
+</body>
+</html>
